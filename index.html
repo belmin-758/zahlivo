@@ -56,6 +56,7 @@ button { font-size: 16px; }
 }
 .result strong { color: #18d6bd; }
 footer { text-align: center; color: #68798d; margin-top: 40px; font-size: 13px; }
+.note { color: #aab8c9; font-size: 13px; line-height: 1.5; margin-top: 15px; }
 </style>
 </head>
 <body>
@@ -74,6 +75,7 @@ footer { text-align: center; color: #68798d; margin-top: 40px; font-size: 13px; 
     <button class="tile" onclick="openCalc('discount')"><span>🏷️</span>Rabatt-Rechner</button>
     <button class="tile" onclick="openCalc('vat')"><span>🧾</span>Mehrwertsteuer</button>
     <button class="tile" onclick="openCalc('compare')"><span>⚖️</span>Preisvergleich</button>
+    <button class="tile" onclick="openCalc('savings')"><span>💰</span>Sparrechner</button>
   </div>
 </section>
 
@@ -143,6 +145,33 @@ footer { text-align: center; color: #68798d; margin-top: 40px; font-size: 13px; 
 
   <button class="calculate" onclick="calculateCompare()">Produkte vergleichen</button>
   <div class="result" id="compareResult"></div>
+</section>
+
+<section id="savings" class="calculator">
+  <button class="back" onclick="goHome()">← Zurück</button>
+  <h2>Sparrechner</h2>
+  <p style="color:#aab8c9">Plane dein Sparziel und finde heraus, wie du es erreichen kannst.</p>
+
+  <label>Was möchtest du berechnen?</label>
+  <select id="savingsMode" onchange="updateSavingsFields()">
+    <option value="balance">Wie viel habe ich später gespart?</option>
+    <option value="monthly">Wie viel muss ich monatlich sparen?</option>
+    <option value="duration">Wie lange brauche ich bis zum Sparziel?</option>
+  </select>
+
+  <label id="savingsLabel1">Startkapital (€)</label>
+  <input id="savingsA" type="number" placeholder="z. B. 100">
+
+  <label id="savingsLabel2">Monatliche Sparrate (€)</label>
+  <input id="savingsB" type="number" placeholder="z. B. 50">
+
+  <label id="savingsLabel3">Anzahl Monate</label>
+  <input id="savingsC" type="number" placeholder="z. B. 12">
+
+  <button class="calculate" onclick="calculateSavings()">Berechnen</button>
+  <div class="result" id="savingsResult"></div>
+
+  <p class="note">Hinweis: Die Berechnung berücksichtigt keine Zinsen oder Gebühren.</p>
 </section>
 
 </div>
@@ -288,6 +317,87 @@ function calculateCompare() {
     "Produkt 2: <strong>" + unit2.toFixed(4) + " € pro Einheit</strong><br><br>" +
     "<strong>" + winner + "</strong>"
   );
+}
+
+function updateSavingsFields() {
+  const mode = document.getElementById("savingsMode").value;
+  const l1 = document.getElementById("savingsLabel1");
+  const l2 = document.getElementById("savingsLabel2");
+  const l3 = document.getElementById("savingsLabel3");
+  const a = document.getElementById("savingsA");
+  const b = document.getElementById("savingsB");
+  const c = document.getElementById("savingsC");
+
+  if (mode === "balance") {
+    l1.textContent = "Startkapital (€)";
+    l2.textContent = "Monatliche Sparrate (€)";
+    l3.textContent = "Anzahl Monate";
+    a.placeholder = "z. B. 100";
+    b.placeholder = "z. B. 50";
+    c.placeholder = "z. B. 12";
+  } else if (mode === "monthly") {
+    l1.textContent = "Gewünschtes Sparziel (€)";
+    l2.textContent = "Bereits gespart (€)";
+    l3.textContent = "In wie vielen Monaten?";
+    a.placeholder = "z. B. 2000";
+    b.placeholder = "z. B. 200";
+    c.placeholder = "z. B. 12";
+  } else {
+    l1.textContent = "Gewünschtes Sparziel (€)";
+    l2.textContent = "Bereits gespart (€)";
+    l3.textContent = "Monatliche Sparrate (€)";
+    a.placeholder = "z. B. 2000";
+    b.placeholder = "z. B. 200";
+    c.placeholder = "z. B. 100";
+  }
+
+  document.getElementById("savingsResult").style.display = "none";
+}
+
+function calculateSavings() {
+  const mode = document.getElementById("savingsMode").value;
+  const a = parseFloat(document.getElementById("savingsA").value);
+  const b = parseFloat(document.getElementById("savingsB").value);
+  const c = parseFloat(document.getElementById("savingsC").value);
+
+  if (![a, b, c].every(Number.isFinite) || a < 0 || b < 0 || c <= 0) {
+    showResult("savingsResult", "Bitte gib gültige Werte ein. Der Zeitraum und die Sparrate müssen größer als 0 sein.");
+    return;
+  }
+
+  if (mode === "balance") {
+    const total = a + b * c;
+    showResult("savingsResult",
+      "Dein Startkapital: <strong>" + money(a) + "</strong><br>" +
+      "Deine Einzahlungen: <strong>" + money(b * c) + "</strong><br>" +
+      "Dein Sparguthaben nach " + c + " Monaten: <strong>" + money(total) + "</strong>"
+    );
+  } else if (mode === "monthly") {
+    const remaining = a - b;
+    if (remaining <= 0) {
+      showResult("savingsResult", "Du hast dein Sparziel bereits erreicht!");
+      return;
+    }
+    const monthly = remaining / c;
+    showResult("savingsResult",
+      "Du musst monatlich <strong>" + money(monthly) + "</strong> sparen, um dein Ziel in " + c + " Monaten zu erreichen."
+    );
+  } else {
+    const target = a;
+    const alreadySaved = b;
+    const monthly = c;
+
+    if (target <= alreadySaved) {
+      showResult("savingsResult", "Du hast dein Sparziel bereits erreicht!");
+      return;
+    }
+
+    const months = Math.ceil((target - alreadySaved) / monthly);
+    showResult("savingsResult",
+      "Du brauchst noch <strong>" + months + " Monate</strong> bis zu deinem Sparziel.<br>" +
+      "Dein Sparguthaben nach dieser Zeit: <strong>" + money(alreadySaved + months * monthly) + "</strong>"
+    );
+  }
 }
 
 document.getElementById("percentMode").addEventListener("change", function() {
