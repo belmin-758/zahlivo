@@ -1,196 +1,385 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080e1b">
-<meta name="description" content="Zahlivo – kostenlose Online-Rechner für deinen Alltag.">
 <title>Zahlivo – Clever rechnen</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#080e1b;color:#f4f7fc}
-header{padding:24px 20px;background:#0d1628;border-bottom:1px solid #263650}
-.nav{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:30px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#18d6bd}
-.nav-tag{font-size:11px;color:#18d6bd;border:1px solid #17675f;padding:8px 12px;border-radius:20px}
-main{width:min(100% - 32px,760px);margin:55px auto}
-.hero{text-align:center;margin-bottom:35px}
-.eyebrow{color:#18d6bd;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(34px,8vw,52px);margin:15px 0;letter-spacing:-2px}
-.hero p{color:#91a0b7;line-height:1.6;font-size:16px}
-.card{background:#111c30;border:1px solid #263650;border-radius:20px;padding:25px;box-shadow:0 15px 45px rgba(0,0,0,.2)}
-h2{font-size:23px;margin:0 0 8px}
-.subtitle{color:#91a0b7;font-size:14px;margin-bottom:24px}
-label{display:block;font-size:13px;font-weight:bold;margin:18px 0 9px;color:#dce5f2}
-input,select{width:100%;padding:15px;border-radius:11px;border:1px solid #30415d;background:#0a1323;color:#fff;font-size:16px;outline:none}
-input:focus,select:focus{border-color:#18d6bd}
-button{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:#18d6bd;color:#06251f;font-size:16px;font-weight:bold;cursor:pointer}
-button:active{opacity:.8}
-.result{display:none;margin-top:22px;padding:20px;background:#0b302e;border:1px solid #17675f;border-radius:13px;color:#18d6bd;font-size:18px;font-weight:bold;line-height:1.6;overflow-wrap:anywhere}
-.info{margin-top:22px;padding:20px;border:1px solid #263650;border-radius:16px;background:#0d1628}
-.info h3{margin:0 0 8px}
-.info p{color:#91a0b7;font-size:14px;line-height:1.6}
-footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
-@media(min-width:650px){.card{padding:35px}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #080e1b;
+  color: #ffffff;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  color: #18d6bd;
+  font-size: 34px;
+  margin: 0;
+}
+
+header p {
+  color: #aab8c9;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.tile {
+  background: #0d1628;
+  border: 1px solid #20354c;
+  border-radius: 16px;
+  padding: 25px 12px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tile span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.tile:active {
+  background: #142a40;
+}
+
+.calculator {
+  display: none;
+  background: #0d1628;
+  border: 1px solid #20354c;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.calculator.active {
+  display: block;
+}
+
+.calculator h2 {
+  color: #18d6bd;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  color: #dce7f2;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #30445c;
+  background: #080e1b;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  font-size: 16px;
+}
+
+.calculate {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 10px;
+  background: #18d6bd;
+  color: #07131d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back {
+  background: transparent;
+  color: #18d6bd;
+  border: 1px solid #18d6bd;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 16px;
+  background: #12243a;
+  border-radius: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.result strong {
+  color: #18d6bd;
+}
+
+footer {
+  text-align: center;
+  color: #68798d;
+  margin-top: 40px;
+  font-size: 13px;
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="nav">
-<div class="logo">Zahlivo<span>.</span></div>
-<div class="nav-tag">KOSTENLOS RECHNEN</div>
-</div>
+  <h1>Zahlivo</h1>
+  <p>Rechnen. Clever.</p>
+  <p>Deine kostenlosen Online-Rechner</p>
 </header>
 
-<main>
-<section class="hero">
-<div class="eyebrow">Einfach. Schnell. Kostenlos.</div>
-<h1>Rechnen. <span style="color:#18d6bd">Clever.</span></h1>
-<p>Deine praktischen Online-Rechner für den Alltag.<br>Ohne Anmeldung und völlig kostenlos.</p>
-</section>
+<div class="container">
 
-<section class="card">
-<h2>Prozentrechner</h2>
-<div class="subtitle">Berechne Prozente in wenigen Sekunden.</div>
+  <!-- STARTSEITE -->
+  <section id="home">
+    <div class="grid">
+      <button class="tile" onclick="openCalc('percent')">
+        <span>％</span>
+        Prozent-Rechner
+      </button>
 
-<label for="mode">Was möchtest du berechnen?</label>
-<select id="mode" onchange="updateLabels()">
-<option value="part">Wie viel sind X % von einer Zahl?</option>
-<option value="rate">Wie viel Prozent sind X von einer Zahl?</option>
-<option value="change">Prozentuale Veränderung</option>
-</select>
+      <button class="tile" onclick="openCalc('discount')">
+        <span>🏷️</span>
+        Rabatt-Rechner
+      </button>
 
-<label id="label1" for="num1">Prozent (%)</label>
-<input id="num1" type="text" inputmode="decimal" placeholder="z. B. 20">
+      <button class="tile" onclick="openCalc('vat')">
+        <span>🧾</span>
+        Mehrwertsteuer
+      </button>
+    </div>
+  </section>
 
-<label id="label2" for="num2">Grundwert</label>
-<input id="num2" type="text" inputmode="decimal" placeholder="z. B. 200">
+  <!-- PROZENT-RECHNER -->
+  <section id="percent" class="calculator">
+    <button class="back" onclick="goHome()">← Zurück</button>
+    <h2>Prozent-Rechner</h2>
 
-<button onclick="calculate()">Jetzt berechnen →</button>
-<div id="result" class="result" aria-live="polite"></div>
-</section>
+    <label>Berechnung auswählen</label>
+    <select id="percentMode">
+      <option value="of">Wie viel sind X % von einer Zahl?</option>
+      <option value="is">Wie viel Prozent sind X von Y?</option>
+      <option value="change">Prozentuale Veränderung</option>
+    </select>
 
-<section class="card" style="margin-top:22px">
-<h2>Rabattrechner</h2>
-<div class="subtitle">Finde sofort heraus, wie viel du sparst.</div>
+    <label id="percentLabel1">Prozent (%)</label>
+    <input id="percentA" type="number" placeholder="z. B. 20">
 
-<label for="price">Originalpreis (€)</label>
-<input id="price" type="text" inputmode="decimal" placeholder="z. B. 100">
+    <label id="percentLabel2">Grundwert</label>
+    <input id="percentB" type="number" placeholder="z. B. 200">
 
-<label for="discount">Rabatt (%)</label>
-<input id="discount" type="text" inputmode="decimal" placeholder="z. B. 20">
+    <button class="calculate" onclick="calculatePercent()">Berechnen</button>
+    <div class="result" id="percentResult"></div>
+  </section>
 
-<button onclick="calculateDiscount()">Rabatt berechnen →</button>
-<div id="discountResult" class="result" aria-live="polite"></div>
-</section>
+  <!-- RABATT-RECHNER -->
+  <section id="discount" class="calculator">
+    <button class="back" onclick="goHome()">← Zurück</button>
+    <h2>Rabatt-Rechner</h2>
 
-<section class="info">
-<h3>Mehr Möglichkeiten kommen bald.</h3>
-<p>Zahlivo wächst Schritt für Schritt. Freue dich auf weitere kostenlose Rechner für deinen Alltag.</p>
-</section>
-</main>
+    <label>Originalpreis (€)</label>
+    <input id="discountPrice" type="number" placeholder="z. B. 100">
 
-<footer>© 2026 Zahlivo · Einfach. Schnell. Clever.</footer>
+    <label>Rabatt (%)</label>
+    <input id="discountPercent" type="number" placeholder="z. B. 20">
+
+    <button class="calculate" onclick="calculateDiscount()">Berechnen</button>
+    <div class="result" id="discountResult"></div>
+  </section>
+
+  <!-- MEHRWERTSTEUER-RECHNER -->
+  <section id="vat" class="calculator">
+    <button class="back" onclick="goHome()">← Zurück</button>
+    <h2>Mehrwertsteuer-Rechner</h2>
+
+    <label>Betrag (€)</label>
+    <input id="vatAmount" type="number" placeholder="z. B. 100">
+
+    <label>Mehrwertsteuer</label>
+    <select id="vatRate">
+      <option value="19">19 %</option>
+      <option value="7">7 %</option>
+    </select>
+
+    <label>Berechnung</label>
+    <select id="vatMode">
+      <option value="add">Netto → Brutto (hinzufügen)</option>
+      <option value="remove">Brutto → Netto (herausrechnen)</option>
+    </select>
+
+    <button class="calculate" onclick="calculateVat()">Berechnen</button>
+    <div class="result" id="vatResult"></div>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 Zahlivo – Rechnen. Clever.
+</footer>
 
 <script>
-function getNumber(id){
-const v=document.getElementById(id).value.trim().replace(/\s/g,"").replace(",",".");
-return v===""?NaN:Number(v);
+function openCalc(id) {
+  document.getElementById("home").style.display = "none";
+
+  document.querySelectorAll(".calculator").forEach(function(calc) {
+    calc.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
 }
 
-function fmt(n){
-return new Intl.NumberFormat("de-DE",{maximumFractionDigits:4}).format(n);
+function goHome() {
+  document.querySelectorAll(".calculator").forEach(function(calc) {
+    calc.classList.remove("active");
+  });
+
+  document.getElementById("home").style.display = "block";
+  window.scrollTo(0, 0);
 }
 
-function updateLabels(){
-const mode=document.getElementById("mode").value;
-const l1=document.getElementById("label1");
-const l2=document.getElementById("label2");
-const i1=document.getElementById("num1");
-const i2=document.getElementById("num2");
-
-if(mode==="part"){
-l1.textContent="Prozent (%)";
-l2.textContent="Grundwert";
-i1.placeholder="z. B. 20";
-i2.placeholder="z. B. 200";
-}else if(mode==="rate"){
-l1.textContent="Teilwert";
-l2.textContent="Grundwert";
-i1.placeholder="z. B. 50";
-i2.placeholder="z. B. 200";
-}else{
-l1.textContent="Alter Wert";
-l2.textContent="Neuer Wert";
-i1.placeholder="z. B. 100";
-i2.placeholder="z. B. 120";
-}
-document.getElementById("result").style.display="none";
+function showResult(id, html) {
+  const result = document.getElementById(id);
+  result.style.display = "block";
+  result.innerHTML = html;
 }
 
-function show(message){
-const r=document.getElementById("result");
-r.innerHTML=message;
-r.style.display="block";
+function money(value) {
+  return value.toLocaleString("de-DE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " €";
 }
 
-function calculate(){
-const mode=document.getElementById("mode").value;
-const a=getNumber("num1");
-const b=getNumber("num2");
+// PROZENT-RECHNER
+function calculatePercent() {
+  const mode = document.getElementById("percentMode").value;
+  const a = parseFloat(document.getElementById("percentA").value);
+  const b = parseFloat(document.getElementById("percentB").value);
 
-if(!Number.isFinite(a)||!Number.isFinite(b)){
-show("Bitte gib zwei gültige Zahlen ein.");
-return;
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    showResult("percentResult", "Bitte beide Werte eingeben.");
+    return;
+  }
+
+  let answer = "";
+
+  if (mode === "of") {
+    answer = a + " % von " + b + " = <strong>" + b * a / 100 + "</strong>";
+  } else if (mode === "is") {
+    if (b === 0) {
+      showResult("percentResult", "Der zweite Wert darf nicht 0 sein.");
+      return;
+    }
+    answer = a + " von " + b + " = <strong>" + (a / b * 100).toFixed(2) + " %</strong>";
+  } else {
+    if (a === 0) {
+      showResult("percentResult", "Der Ausgangswert darf nicht 0 sein.");
+      return;
+    }
+    answer = "Veränderung: <strong>" + ((b - a) / Math.abs(a) * 100).toFixed(2) + " %</strong>";
+  }
+
+  showResult("percentResult", answer);
 }
 
-let answer;
+// RABATT-RECHNER
+function calculateDiscount() {
+  const price = parseFloat(document.getElementById("discountPrice").value);
+  const discount = parseFloat(document.getElementById("discountPercent").value);
 
-if(mode==="part"){
-answer=a/100*b;
-show(fmt(a)+" % von "+fmt(b)+" = "+fmt(answer));
-}else if(mode==="rate"){
-if(b===0){show("Der Grundwert darf nicht 0 sein.");return;}
-answer=a/b*100;
-show(fmt(a)+" sind "+fmt(answer)+" % von "+fmt(b));
-}else{
-if(a===0){show("Der alte Wert darf nicht 0 sein.");return;}
-answer=(b-a)/Math.abs(a)*100;
-show((b>=a?"Anstieg: ":"Rückgang: ")+fmt(answer)+" %");
-}
-}
+  if (!Number.isFinite(price) || !Number.isFinite(discount) ||
+      price < 0 || discount < 0 || discount > 100) {
+    showResult("discountResult", "Bitte gültige Werte eingeben. Der Rabatt muss zwischen 0 und 100 % liegen.");
+    return;
+  }
 
-function calculateDiscount(){
-const priceInput=document.getElementById("price").value.trim();
-const discountInput=document.getElementById("discount").value.trim();
+  const saving = price * discount / 100;
+  const finalPrice = price - saving;
 
-const price=Number(priceInput.replace(",","."));
-const discount=Number(discountInput.replace(",","."));
-const result=document.getElementById("discountResult");
-
-if(
-priceInput===""||
-discountInput===""||
-!Number.isFinite(price)||
-!Number.isFinite(discount)||
-price<0||
-discount<0||
-discount>100
-){
-result.textContent="Bitte gib einen gültigen Preis und Rabatt zwischen 0 und 100 ein.";
-result.style.display="block";
-return;
+  showResult("discountResult",
+    "Du sparst: <strong>" + money(saving) + "</strong><br>" +
+    "Neuer Preis: <strong>" + money(finalPrice) + "</strong>"
+  );
 }
 
-const saving=price*discount/100;
-const finalPrice=price-saving;
+// MEHRWERTSTEUER-RECHNER
+function calculateVat() {
+  const amount = parseFloat(document.getElementById("vatAmount").value);
+  const rate = parseFloat(document.getElementById("vatRate").value);
+  const mode = document.getElementById("vatMode").value;
 
-result.innerHTML="Du sparst: "+fmt(saving)+" €<br>Neuer Preis: "+fmt(finalPrice)+" €";
-result.style.display="block";
+  if (!Number.isFinite(amount) || amount < 0) {
+    showResult("vatResult", "Bitte einen gültigen Betrag eingeben.");
+    return;
+  }
+
+  let net, gross, taxAmount;
+
+  if (mode === "add") {
+    net = amount;
+    taxAmount = net * rate / 100;
+    gross = net + taxAmount;
+  } else {
+    gross = amount;
+    net = gross / (1 + rate / 100);
+    taxAmount = gross - net;
+  }
+
+  showResult("vatResult",
+    "Nettobetrag: <strong>" + money(net) + "</strong><br>" +
+    "Mehrwertsteuer: <strong>" + money(taxAmount) + "</strong><br>" +
+    "Bruttobetrag: <strong>" + money(gross) + "</strong>"
+  );
 }
+
+// BESCHRIFTUNG IM PROZENT-RECHNER
+document.getElementById("percentMode").addEventListener("change", function() {
+  const mode = this.value;
+  const label1 = document.getElementById("percentLabel1");
+  const label2 = document.getElementById("percentLabel2");
+
+  if (mode === "of") {
+    label1.textContent = "Prozent (%)";
+    label2.textContent = "Grundwert";
+  } else if (mode === "is") {
+    label1.textContent = "Teilwert";
+    label2.textContent = "Gesamtwert";
+  } else {
+    label1.textContent = "Alter Wert";
+    label2.textContent = "Neuer Wert";
+  }
+});
 </script>
 
 </body>
