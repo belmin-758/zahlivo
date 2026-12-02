@@ -90,14 +90,14 @@ footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
 </main>
 <footer>© 2026 Zahlivo · Einfach. Schnell. Clever.</footer>
 <script> 
-</script>function calculateDiscount(){
-    const priceInput = document.getElementById("price").value.trim();
-    const discountInput = document.getElementById("discount").value.trim();
+function calculateDiscount(){
+const priceInput = document.getElementById("price").value.trim();
+const discountInput = document.getElementById("discount").value.trim();
 
-    const price = Number(priceInput.replace(",", "."));
-    const discount = Number(discountInput.replace(",", "."));
+ const price = Number(priceInput.replace(",", "."));
+ const discount = Number(discountInput.replace(",", "."));
 
-    const result = document.getElementById("discountResult");
+const result = document.getElementById("discountResult");
 
     if (
         priceInput === "" ||
@@ -122,42 +122,7 @@ footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
 
     result.style.display = "block";
 }
-function getNumber(id){
-const v=document.getElementById(id).value.trim().replace(/\s/g,"").replace(",",".");
-return v===""?NaN:Number(v);
-}
-function fmt(n){
-return new Intl.NumberFormat("de-DE",{maximumFractionDigits:4}).format(n);
-}
-function updateLabels(){
-const mode=document.getElementById("mode").value;
-const l1=document.getElementById("label1");
-const l2=document.getElementById("label2");
-const i1=document.getElementById("num1");
-const i2=document.getElementById("num2");
-if(mode==="part"){
-l1.textContent="Prozent (%)";
-l2.textContent="Grundwert";
-i1.placeholder="z. B. 20";
-i2.placeholder="z. B. 200";
-}else if(mode==="rate"){
-l1.textContent="Teilwert";
-l2.textContent="Grundwert";
-i1.placeholder="z. B. 50";
-i2.placeholder="z. B. 200";
-}else{
-l1.textContent="Alter Wert";
-l2.textContent="Neuer Wert";
-i1.placeholder="z. B. 100";
-i2.placeholder="z. B. 120";
-}
-document.getElementById("result").style.display="none";
-}
-function show(message){
-const r=document.getElementById("result");
-r.innerHTML='<span class="result-label">DEIN ERGEBNIS</span>'+message;
-r.style.display="block";
-}
+</script>
 function calculate(){
 const mode=document.getElementById("mode").value;
 const a=getNumber("num1");
