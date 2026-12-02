@@ -2,223 +2,135 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zahlivo – einfache und kostenlose Online-Rechner für deinen Alltag.">
-  <title>Zahlivo – Rechner für deinen Alltag</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f6fa;
-      color: #172033;
-    }
-    header {
-      background: #101d35;
-      color: white;
-      padding: 28px 20px;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 34px;
-      letter-spacing: 1px;
-    }
-    header p {
-      color: #c5d2e5;
-      margin: 9px 0 0;
-    }
-    main {
-      width: min(100% - 32px, 620px);
-      margin: 35px auto;
-    }
-    .card {
-      background: white;
-      padding: 24px;
-      border-radius: 18px;
-      box-shadow: 0 8px 30px rgba(20,35,60,.08);
-      margin-bottom: 20px;
-    }
-    h2 { margin-top: 0; }
-    label {
-      display: block;
-      font-weight: bold;
-      margin: 17px 0 7px;
-    }
-    input, select {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #d6deea;
-      border-radius: 10px;
-      font-size: 17px;
-      background: white;
-    }
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 20px;
-      background: #12b8a6;
-      border: 0;
-      color: #082b31;
-      font-size: 17px;
-      font-weight: bold;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    button:active { opacity: .8; }
-    #result {
-      display: none;
-      margin-top: 20px;
-      padding: 17px;
-      background: #e6faf6;
-      border-radius: 10px;
-      color: #08796d;
-      font-size: 20px;
-      font-weight: bold;
-      overflow-wrap: anywhere;
-    }
-    .hint {
-      color: #68758a;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    footer {
-      text-align: center;
-      color: #7a8799;
-      padding: 25px 15px;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1b">
+<meta name="description" content="Zahlivo – kostenlose Online-Rechner für deinen Alltag.">
+<title>Zahlivo – Clever rechnen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080e1b;color:#f4f7fc}
+header{padding:24px 20px;background:#0d1628;border-bottom:1px solid #263650}
+.nav{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#18d6bd}
+.nav-tag{font-size:11px;color:#18d6bd;border:1px solid #17675f;padding:8px 12px;border-radius:20px}
+main{width:min(100% - 32px,760px);margin:55px auto}
+.hero{text-align:center;margin-bottom:35px}
+.eyebrow{color:#18d6bd;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,8vw,52px);margin:15px 0;letter-spacing:-2px}
+.hero p{color:#91a0b7;line-height:1.6;font-size:16px}
+.card{background:#111c30;border:1px solid #263650;border-radius:20px;padding:25px;box-shadow:0 15px 45px rgba(0,0,0,.2)}
+h2{font-size:23px;margin:0 0 8px}
+.subtitle{color:#91a0b7;font-size:14px;margin-bottom:24px}
+label{display:block;font-size:13px;font-weight:bold;margin:18px 0 9px;color:#dce5f2}
+input,select{width:100%;padding:15px;border-radius:11px;border:1px solid #30415d;background:#0a1323;color:#fff;font-size:16px;outline:none}
+input:focus,select:focus{border-color:#18d6bd}
+button{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:#18d6bd;color:#06251f;font-size:16px;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+#result{display:none;margin-top:22px;padding:20px;background:#0b302e;border:1px solid #17675f;border-radius:13px;color:#18d6bd;font-size:19px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
+.result-label{display:block;font-size:11px;letter-spacing:1px;margin-bottom:8px;color:#a0c9c1}
+.info{margin-top:22px;padding:20px;border:1px solid #263650;border-radius:16px;background:#0d1628}
+.info h3{margin:0 0 8px}
+.info p{color:#91a0b7;font-size:14px;line-height:1.6}
+footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
+@media(min-width:650px){.card{padding:35px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Zahlivo</h1>
-    <p>Einfach rechnen. Klar entscheiden.</p>
-  </header>
-
-  <main>
-    <section class="card">
-      <h2>Prozentrechner</h2>
-      <p class="hint">Berechne Prozente schnell und kostenlos.</p>
-
-      <label for="mode">Was möchtest du berechnen?</label>
-      <select id="mode" onchange="updateLabels()">
-        <option value="part">Wie viel sind X % von einer Zahl?</option>
-        <option value="rate">Wie viel Prozent sind X von einer Zahl?</option>
-        <option value="change">Prozentuale Veränderung</option>
-      </select>
-
-      <div id="field1">
-        <label id="label1" for="num1">Prozent (%)</label>
-        <input id="num1" type="text" inputmode="decimal" placeholder="z. B. 20">
-      </div>
-
-      <div id="field2">
-        <label id="label2" for="num2">Grundwert</label>
-        <input id="num2" type="text" inputmode="decimal" placeholder="z. B. 200">
-      </div>
-
-      <button onclick="calculate()">Jetzt berechnen</button>
-      <div id="result" aria-live="polite"></div>
-    </section>
-
-    <section class="card">
-      <h2>Weitere Rechner kommen bald</h2>
-      <p class="hint">
-        Zahlivo wird Schritt für Schritt erweitert.
-        Freue dich auf weitere praktische Rechner für deinen Alltag.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 Zahlivo · Einfach rechnen. Klar entscheiden.
-  </footer>
-
-  <script>
-    function getNumber(id) {
-      const value = document.getElementById(id).value
-        .trim()
-        .replace(/\s/g, "")
-        .replace(",", ".");
-      if (value === "") return NaN;
-      return Number(value);
-    }
-
-    function formatNumber(number) {
-      return new Intl.NumberFormat("de-DE", {
-        maximumFractionDigits: 4
-      }).format(number);
-    }
-
-    function updateLabels() {
-      const mode = document.getElementById("mode").value;
-      const label1 = document.getElementById("label1");
-      const label2 = document.getElementById("label2");
-      const input1 = document.getElementById("num1");
-      const input2 = document.getElementById("num2");
-
-      if (mode === "part") {
-        label1.textContent = "Prozent (%)";
-        label2.textContent = "Grundwert";
-        input1.placeholder = "z. B. 20";
-        input2.placeholder = "z. B. 200";
-      } else if (mode === "rate") {
-        label1.textContent = "Teilwert";
-        label2.textContent = "Grundwert";
-        input1.placeholder = "z. B. 50";
-        input2.placeholder = "z. B. 200";
-      } else {
-        label1.textContent = "Alter Wert";
-        label2.textContent = "Neuer Wert";
-        input1.placeholder = "z. B. 100";
-        input2.placeholder = "z. B. 120";
-      }
-      document.getElementById("result").style.display = "none";
-    }
-
-    function calculate() {
-      const mode = document.getElementById("mode").value;
-      const a = getNumber("num1");
-      const b = getNumber("num2");
-      const result = document.getElementById("result");
-
-      if (!Number.isFinite(a) || !Number.isFinite(b)) {
-        showResult("Bitte gib zwei gültige Zahlen ein.");
-        return;
-      }
-
-      let answer;
-
-      if (mode === "part") {
-        answer = (a / 100) * b;
-        showResult(a + " % von " + formatNumber(b) +
-          " = " + formatNumber(answer));
-      } else if (mode === "rate") {
-        if (b === 0) {
-          showResult("Der Grundwert darf nicht 0 sein.");
-          return;
-        }
-        answer = (a / b) * 100;
-        showResult(formatNumber(a) + " sind " +
-          formatNumber(answer) + " % von " + formatNumber(b));
-      } else {
-        if (a === 0) {
-          showResult("Der alte Wert darf nicht 0 sein.");
-          return;
-        }
-        answer = ((b - a) / Math.abs(a)) * 100;
-        const direction = b >= a ? "Anstieg" : "Rückgang";
-        showResult(direction + ": " + formatNumber(answer) + " %");
-      }
-    }
-
-    function showResult(message) {
-      const result = document.getElementById("result");
-      result.textContent = message;
-      result.style.display = "block";
-    }
-  </script>
+<header>
+<div class="nav">
+<div class="logo">Zahlivo<span>.</span></div>
+<div class="nav-tag">KOSTENLOS RECHNEN</div>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">Einfach. Schnell. Kostenlos.</div>
+<h1>Rechnen. <span style="color:#18d6bd">Clever.</span></h1>
+<p>Deine praktischen Online-Rechner für den Alltag.<br>Ohne Anmeldung und völlig kostenlos.</p>
+</section>
+<section class="card">
+<h2>Prozentrechner</h2>
+<div class="subtitle">Berechne Prozente in wenigen Sekunden.</div>
+<label for="mode">Was möchtest du berechnen?</label>
+<select id="mode" onchange="updateLabels()">
+<option value="part">Wie viel sind X % von einer Zahl?</option>
+<option value="rate">Wie viel Prozent sind X von einer Zahl?</option>
+<option value="change">Prozentuale Veränderung</option>
+</select>
+<label id="label1" for="num1">Prozent (%)</label>
+<input id="num1" type="text" inputmode="decimal" placeholder="z. B. 20">
+<label id="label2" for="num2">Grundwert</label>
+<input id="num2" type="text" inputmode="decimal" placeholder="z. B. 200">
+<button onclick="calculate()">Jetzt berechnen →</button>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="info">
+<h3>Mehr Möglichkeiten kommen bald.</h3>
+<p>Zahlivo wächst Schritt für Schritt. Freue dich auf weitere kostenlose Rechner für deinen Alltag.</p>
+</section>
+</main>
+<footer>© 2026 Zahlivo · Einfach. Schnell. Clever.</footer>
+<script>
+function getNumber(id){
+const v=document.getElementById(id).value.trim().replace(/\s/g,"").replace(",",".");
+return v===""?NaN:Number(v);
+}
+function fmt(n){
+return new Intl.NumberFormat("de-DE",{maximumFractionDigits:4}).format(n);
+}
+function updateLabels(){
+const mode=document.getElementById("mode").value;
+const l1=document.getElementById("label1");
+const l2=document.getElementById("label2");
+const i1=document.getElementById("num1");
+const i2=document.getElementById("num2");
+if(mode==="part"){
+l1.textContent="Prozent (%)";
+l2.textContent="Grundwert";
+i1.placeholder="z. B. 20";
+i2.placeholder="z. B. 200";
+}else if(mode==="rate"){
+l1.textContent="Teilwert";
+l2.textContent="Grundwert";
+i1.placeholder="z. B. 50";
+i2.placeholder="z. B. 200";
+}else{
+l1.textContent="Alter Wert";
+l2.textContent="Neuer Wert";
+i1.placeholder="z. B. 100";
+i2.placeholder="z. B. 120";
+}
+document.getElementById("result").style.display="none";
+}
+function show(message){
+const r=document.getElementById("result");
+r.innerHTML='<span class="result-label">DEIN ERGEBNIS</span>'+message;
+r.style.display="block";
+}
+function calculate(){
+const mode=document.getElementById("mode").value;
+const a=getNumber("num1");
+const b=getNumber("num2");
+if(!Number.isFinite(a)||!Number.isFinite(b)){
+show("Bitte gib zwei gültige Zahlen ein.");
+return;
+}
+let answer;
+if(mode==="part"){
+answer=a/100*b;
+show(fmt(a)+" % von "+fmt(b)+" = "+fmt(answer));
+}else if(mode==="rate"){
+if(b===0){show("Der Grundwert darf nicht 0 sein.");return;}
+answer=a/b*100;
+show(fmt(a)+" sind "+fmt(answer)+" % von "+fmt(b));
+}else{
+if(a===0){show("Der alte Wert darf nicht 0 sein.");return;}
+answer=(b-a)/Math.abs(a)*100;
+show((b>=a?"Anstieg: ":"Rückgang: ")+fmt(answer)+" %");
+}
+}
+</script>
 </body>
 </html>
