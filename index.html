@@ -7,56 +7,49 @@
 <title>Zahlivo – Clever rechnen</title>
 <style>
 * { box-sizing: border-box; }
-body {
-  margin: 0; padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #080e1b; color: white;
-}
-header { text-align: center; padding: 25px 10px; }
-header h1 { color: #18d6bd; font-size: 34px; margin: 0; }
-header p { color: #aab8c9; }
-.container { max-width: 650px; margin: auto; }
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#080e1b; color:white; }
+header { text-align:center; padding:25px 10px; }
+header h1 { color:#18d6bd; font-size:34px; margin:0; }
+header p { color:#aab8c9; }
+.container { max-width:650px; margin:auto; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:15px; }
 .tile {
-  background: #0d1628; border: 1px solid #20354c;
-  border-radius: 16px; padding: 25px 12px;
-  color: white; font-size: 17px; font-weight: bold;
-  text-align: center; cursor: pointer;
+  background:#0d1628; border:1px solid #20354c; border-radius:16px;
+  padding:25px 12px; color:white; font-size:17px;
+  font-weight:bold; text-align:center; cursor:pointer;
 }
-.tile span { display: block; font-size: 30px; margin-bottom: 12px; }
-.tile:active { background: #142a40; }
+.tile span { display:block; font-size:30px; margin-bottom:12px; }
+.tile:active { background:#142a40; }
 .calculator {
-  display: none; background: #0d1628;
-  border: 1px solid #20354c; border-radius: 16px; padding: 22px;
+  display:none; background:#0d1628; border:1px solid #20354c;
+  border-radius:16px; padding:22px;
 }
-.calculator.active { display: block; }
-.calculator h2 { color: #18d6bd; margin-top: 0; }
-label { display: block; margin-top: 18px; margin-bottom: 8px; color: #dce7f2; }
-input, select {
-  width: 100%; padding: 14px; border-radius: 10px;
-  border: 1px solid #30445c; background: #080e1b;
-  color: white; font-size: 16px;
+.calculator.active { display:block; }
+.calculator h2 { color:#18d6bd; margin-top:0; }
+label { display:block; margin-top:18px; margin-bottom:8px; color:#dce7f2; }
+input,select {
+  width:100%; padding:14px; border-radius:10px;
+  border:1px solid #30445c; background:#080e1b;
+  color:white; font-size:16px;
 }
-button { font-size: 16px; }
+button { font-size:16px; }
 .calculate {
-  width: 100%; padding: 15px; margin-top: 22px;
-  border: none; border-radius: 10px;
-  background: #18d6bd; color: #07131d;
-  font-weight: bold; cursor: pointer;
+  width:100%; padding:15px; margin-top:22px;
+  border:none; border-radius:10px; background:#18d6bd;
+  color:#07131d; font-weight:bold; cursor:pointer;
 }
 .back {
-  background: transparent; color: #18d6bd;
-  border: 1px solid #18d6bd; border-radius: 8px;
-  padding: 10px 15px; margin-bottom: 20px; cursor: pointer;
+  background:transparent; color:#18d6bd; border:1px solid #18d6bd;
+  border-radius:8px; padding:10px 15px; margin-bottom:20px; cursor:pointer;
 }
 .result {
-  display: none; margin-top: 20px; padding: 16px;
-  background: #12243a; border-radius: 10px;
-  line-height: 1.8; overflow-wrap: anywhere;
+  display:none; margin-top:20px; padding:16px;
+  background:#12243a; border-radius:10px;
+  line-height:1.8; overflow-wrap:anywhere;
 }
-.result strong { color: #18d6bd; }
-footer { text-align: center; color: #68798d; margin-top: 40px; font-size: 13px; }
-.note { color: #aab8c9; font-size: 13px; line-height: 1.5; margin-top: 15px; }
+.result strong { color:#18d6bd; }
+footer { text-align:center; color:#68798d; margin-top:40px; font-size:13px; }
+.note { color:#aab8c9; font-size:13px; line-height:1.5; margin-top:15px; }
 </style>
 </head>
 <body>
@@ -76,6 +69,7 @@ footer { text-align: center; color: #68798d; margin-top: 40px; font-size: 13px; 
     <button class="tile" onclick="openCalc('vat')"><span>🧾</span>Mehrwertsteuer</button>
     <button class="tile" onclick="openCalc('compare')"><span>⚖️</span>Preisvergleich</button>
     <button class="tile" onclick="openCalc('savings')"><span>💰</span>Sparrechner</button>
+    <button class="tile" onclick="openCalc('interest')"><span>📈</span>Zinsrechner</button>
   </div>
 </section>
 
@@ -129,20 +123,17 @@ footer { text-align: center; color: #68798d; margin-top: 40px; font-size: 13px; 
 <section id="compare" class="calculator">
   <button class="back" onclick="goHome()">← Zurück</button>
   <h2>Preisvergleich</h2>
-  <p style="color:#aab8c9">Vergleiche zwei Produkte anhand ihres Preises und ihrer Menge. Verwende für beide Produkte dieselbe Mengeneinheit.</p>
-
+  <p style="color:#aab8c9">Vergleiche zwei Produkte. Verwende für beide Produkte dieselbe Mengeneinheit.</p>
   <h3 style="color:#18d6bd">Produkt 1</h3>
   <label>Preis (€)</label>
   <input id="price1" type="number" placeholder="z. B. 2.99" step="0.01">
-  <label>Menge (z. B. Gramm, Liter oder Stück)</label>
+  <label>Menge (Gramm, Liter oder Stück)</label>
   <input id="quantity1" type="number" placeholder="z. B. 500">
-
   <h3 style="color:#18d6bd; margin-top:25px">Produkt 2</h3>
   <label>Preis (€)</label>
   <input id="price2" type="number" placeholder="z. B. 3.49" step="0.01">
   <label>Menge (gleiche Einheit wie Produkt 1)</label>
   <input id="quantity2" type="number" placeholder="z. B. 750">
-
   <button class="calculate" onclick="calculateCompare()">Produkte vergleichen</button>
   <div class="result" id="compareResult"></div>
 </section>
@@ -151,27 +142,36 @@ footer { text-align: center; color: #68798d; margin-top: 40px; font-size: 13px; 
   <button class="back" onclick="goHome()">← Zurück</button>
   <h2>Sparrechner</h2>
   <p style="color:#aab8c9">Plane dein Sparziel und finde heraus, wie du es erreichen kannst.</p>
-
   <label>Was möchtest du berechnen?</label>
   <select id="savingsMode" onchange="updateSavingsFields()">
     <option value="balance">Wie viel habe ich später gespart?</option>
     <option value="monthly">Wie viel muss ich monatlich sparen?</option>
     <option value="duration">Wie lange brauche ich bis zum Sparziel?</option>
   </select>
-
   <label id="savingsLabel1">Startkapital (€)</label>
   <input id="savingsA" type="number" placeholder="z. B. 100">
-
   <label id="savingsLabel2">Monatliche Sparrate (€)</label>
   <input id="savingsB" type="number" placeholder="z. B. 50">
-
   <label id="savingsLabel3">Anzahl Monate</label>
   <input id="savingsC" type="number" placeholder="z. B. 12">
-
   <button class="calculate" onclick="calculateSavings()">Berechnen</button>
   <div class="result" id="savingsResult"></div>
-
   <p class="note">Hinweis: Die Berechnung berücksichtigt keine Zinsen oder Gebühren.</p>
+</section>
+
+<section id="interest" class="calculator">
+  <button class="back" onclick="goHome()">← Zurück</button>
+  <h2>Zinsrechner</h2>
+  <p style="color:#aab8c9">Berechne, wie sich dein Erspartes durch jährliche Zinsen entwickelt.</p>
+  <label>Startkapital (€)</label>
+  <input id="interestCapital" type="number" placeholder="z. B. 1000">
+  <label>Jährlicher Zinssatz (%)</label>
+  <input id="interestRate" type="number" placeholder="z. B. 3" step="0.01">
+  <label>Laufzeit (Jahre)</label>
+  <input id="interestYears" type="number" placeholder="z. B. 5">
+  <button class="calculate" onclick="calculateInterest()">Zinsen berechnen</button>
+  <div class="result" id="interestResult"></div>
+  <p class="note">Hinweis: Die Zinsen werden jährlich dem Guthaben zugerechnet. Steuern, Gebühren und zusätzliche Einzahlungen sind nicht berücksichtigt.</p>
 </section>
 
 </div>
@@ -185,7 +185,7 @@ function openCalc(id) {
     calc.classList.remove("active");
   });
   document.getElementById(id).classList.add("active");
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 function goHome() {
@@ -193,7 +193,7 @@ function goHome() {
     calc.classList.remove("active");
   });
   document.getElementById("home").style.display = "block";
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 function showResult(id, html) {
@@ -204,8 +204,8 @@ function showResult(id, html) {
 
 function money(value) {
   return value.toLocaleString("de-DE", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
   }) + " €";
 }
 
@@ -213,49 +213,41 @@ function calculatePercent() {
   const mode = document.getElementById("percentMode").value;
   const a = parseFloat(document.getElementById("percentA").value);
   const b = parseFloat(document.getElementById("percentB").value);
-
   if (!Number.isFinite(a) || !Number.isFinite(b)) {
-    showResult("percentResult", "Bitte beide Werte eingeben.");
+    showResult("percentResult","Bitte beide Werte eingeben.");
     return;
   }
-
   let answer = "";
-
   if (mode === "of") {
-    answer = a + " % von " + b + " = <strong>" + (b * a / 100).toFixed(2) + "</strong>";
+    answer = a + " % von " + b + " = <strong>" + (b*a/100).toFixed(2) + "</strong>";
   } else if (mode === "is") {
     if (b === 0) {
-      showResult("percentResult", "Der zweite Wert darf nicht 0 sein.");
+      showResult("percentResult","Der zweite Wert darf nicht 0 sein.");
       return;
     }
-    answer = a + " von " + b + " = <strong>" + (a / b * 100).toFixed(2) + " %</strong>";
+    answer = a + " von " + b + " = <strong>" + (a/b*100).toFixed(2) + " %</strong>";
   } else {
     if (a === 0) {
-      showResult("percentResult", "Der Ausgangswert darf nicht 0 sein.");
+      showResult("percentResult","Der Ausgangswert darf nicht 0 sein.");
       return;
     }
-    answer = "Veränderung: <strong>" + ((b - a) / Math.abs(a) * 100).toFixed(2) + " %</strong>";
+    answer = "Veränderung: <strong>" + ((b-a)/Math.abs(a)*100).toFixed(2) + " %</strong>";
   }
-
-  showResult("percentResult", answer);
+  showResult("percentResult",answer);
 }
 
 function calculateDiscount() {
   const price = parseFloat(document.getElementById("discountPrice").value);
   const discount = parseFloat(document.getElementById("discountPercent").value);
-
   if (!Number.isFinite(price) || !Number.isFinite(discount) ||
       price < 0 || discount < 0 || discount > 100) {
-    showResult("discountResult", "Bitte gültige Werte eingeben. Der Rabatt muss zwischen 0 und 100 % liegen.");
+    showResult("discountResult","Bitte gültige Werte eingeben. Der Rabatt muss zwischen 0 und 100 % liegen.");
     return;
   }
-
-  const saving = price * discount / 100;
-  const finalPrice = price - saving;
-
+  const saving = price*discount/100;
   showResult("discountResult",
     "Du sparst: <strong>" + money(saving) + "</strong><br>" +
-    "Neuer Preis: <strong>" + money(finalPrice) + "</strong>"
+    "Neuer Preis: <strong>" + money(price-saving) + "</strong>"
   );
 }
 
@@ -263,24 +255,20 @@ function calculateVat() {
   const amount = parseFloat(document.getElementById("vatAmount").value);
   const rate = parseFloat(document.getElementById("vatRate").value);
   const mode = document.getElementById("vatMode").value;
-
   if (!Number.isFinite(amount) || amount < 0) {
-    showResult("vatResult", "Bitte einen gültigen Betrag eingeben.");
+    showResult("vatResult","Bitte einen gültigen Betrag eingeben.");
     return;
   }
-
   let net, gross, taxAmount;
-
   if (mode === "add") {
     net = amount;
-    taxAmount = net * rate / 100;
-    gross = net + taxAmount;
+    taxAmount = net*rate/100;
+    gross = net+taxAmount;
   } else {
     gross = amount;
-    net = gross / (1 + rate / 100);
-    taxAmount = gross - net;
+    net = gross/(1+rate/100);
+    taxAmount = gross-net;
   }
-
   showResult("vatResult",
     "Nettobetrag: <strong>" + money(net) + "</strong><br>" +
     "Mehrwertsteuer: <strong>" + money(taxAmount) + "</strong><br>" +
@@ -293,25 +281,16 @@ function calculateCompare() {
   const q1 = parseFloat(document.getElementById("quantity1").value);
   const p2 = parseFloat(document.getElementById("price2").value);
   const q2 = parseFloat(document.getElementById("quantity2").value);
-
-  if (![p1, q1, p2, q2].every(Number.isFinite) ||
-      p1 < 0 || p2 < 0 || q1 <= 0 || q2 <= 0) {
-    showResult("compareResult", "Bitte gib gültige Preise und Mengen größer als 0 ein.");
+  if (![p1,q1,p2,q2].every(Number.isFinite) || p1 < 0 || p2 < 0 || q1 <= 0 || q2 <= 0) {
+    showResult("compareResult","Bitte gib gültige Preise und Mengen größer als 0 ein.");
     return;
   }
-
-  const unit1 = p1 / q1;
-  const unit2 = p2 / q2;
-
+  const unit1 = p1/q1;
+  const unit2 = p2/q2;
   let winner;
-  if (unit1 < unit2) {
-    winner = "Produkt 1 ist günstiger.";
-  } else if (unit2 < unit1) {
-    winner = "Produkt 2 ist günstiger.";
-  } else {
-    winner = "Beide Produkte kosten pro Mengeneinheit gleich viel.";
-  }
-
+  if (unit1 < unit2) winner = "Produkt 1 ist günstiger.";
+  else if (unit2 < unit1) winner = "Produkt 2 ist günstiger.";
+  else winner = "Beide Produkte kosten pro Mengeneinheit gleich viel.";
   showResult("compareResult",
     "Produkt 1: <strong>" + unit1.toFixed(4) + " € pro Einheit</strong><br>" +
     "Produkt 2: <strong>" + unit2.toFixed(4) + " € pro Einheit</strong><br><br>" +
@@ -350,7 +329,6 @@ function updateSavingsFields() {
     b.placeholder = "z. B. 200";
     c.placeholder = "z. B. 100";
   }
-
   document.getElementById("savingsResult").style.display = "none";
 }
 
@@ -360,51 +338,66 @@ function calculateSavings() {
   const b = parseFloat(document.getElementById("savingsB").value);
   const c = parseFloat(document.getElementById("savingsC").value);
 
-  if (![a, b, c].every(Number.isFinite) || a < 0 || b < 0 || c <= 0) {
-    showResult("savingsResult", "Bitte gib gültige Werte ein. Der Zeitraum und die Sparrate müssen größer als 0 sein.");
+  if (![a,b,c].every(Number.isFinite) || a < 0 || b < 0 || c <= 0) {
+    showResult("savingsResult","Bitte gib gültige Werte ein. Zeitraum und Sparrate müssen größer als 0 sein.");
     return;
   }
 
   if (mode === "balance") {
-    const total = a + b * c;
+    const total = a+b*c;
     showResult("savingsResult",
       "Dein Startkapital: <strong>" + money(a) + "</strong><br>" +
-      "Deine Einzahlungen: <strong>" + money(b * c) + "</strong><br>" +
+      "Deine Einzahlungen: <strong>" + money(b*c) + "</strong><br>" +
       "Dein Sparguthaben nach " + c + " Monaten: <strong>" + money(total) + "</strong>"
     );
   } else if (mode === "monthly") {
-    const remaining = a - b;
+    const remaining = a-b;
     if (remaining <= 0) {
-      showResult("savingsResult", "Du hast dein Sparziel bereits erreicht!");
+      showResult("savingsResult","Du hast dein Sparziel bereits erreicht!");
       return;
     }
-    const monthly = remaining / c;
     showResult("savingsResult",
-      "Du musst monatlich <strong>" + money(monthly) + "</strong> sparen, um dein Ziel in " + c + " Monaten zu erreichen."
+      "Du musst monatlich <strong>" + money(remaining/c) + "</strong> sparen, um dein Ziel in " + c + " Monaten zu erreichen."
     );
   } else {
-    const target = a;
-    const alreadySaved = b;
-    const monthly = c;
-
-    if (target <= alreadySaved) {
-      showResult("savingsResult", "Du hast dein Sparziel bereits erreicht!");
+    if (a <= b) {
+      showResult("savingsResult","Du hast dein Sparziel bereits erreicht!");
       return;
     }
-
-    const months = Math.ceil((target - alreadySaved) / monthly);
+    const months = Math.ceil((a-b)/c);
     showResult("savingsResult",
       "Du brauchst noch <strong>" + months + " Monate</strong> bis zu deinem Sparziel.<br>" +
-      "Dein Sparguthaben nach dieser Zeit: <strong>" + money(alreadySaved + months * monthly) + "</strong>"
+      "Dein Sparguthaben nach dieser Zeit: <strong>" + money(b+months*c) + "</strong>"
     );
   }
 }
 
-document.getElementById("percentMode").addEventListener("change", function() {
+function calculateInterest() {
+  const capital = parseFloat(document.getElementById("interestCapital").value);
+  const rate = parseFloat(document.getElementById("interestRate").value);
+  const years = parseFloat(document.getElementById("interestYears").value);
+
+  if (!Number.isFinite(capital) || !Number.isFinite(rate) ||
+      !Number.isFinite(years) || capital < 0 || rate < 0 ||
+      years <= 0 || years > 100) {
+    showResult("interestResult","Bitte gib gültige Werte ein. Kapital und Zinssatz dürfen nicht negativ sein. Die Laufzeit muss zwischen 0 und 100 Jahren liegen.");
+    return;
+  }
+
+  const finalAmount = capital * Math.pow(1 + rate/100, years);
+  const earnedInterest = finalAmount-capital;
+
+  showResult("interestResult",
+    "Dein Startkapital: <strong>" + money(capital) + "</strong><br>" +
+    "Erhaltene Zinsen: <strong>" + money(earnedInterest) + "</strong><br>" +
+    "Guthaben nach " + years + " Jahren: <strong>" + money(finalAmount) + "</strong>"
+  );
+}
+
+document.getElementById("percentMode").addEventListener("change",function() {
   const mode = this.value;
   const label1 = document.getElementById("percentLabel1");
   const label2 = document.getElementById("percentLabel2");
-
   if (mode === "of") {
     label1.textContent = "Prozent (%)";
     label2.textContent = "Grundwert";
