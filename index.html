@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#080e1b">
 <meta name="description" content="Zahlivo – kostenlose Online-Rechner für deinen Alltag.">
 <title>Zahlivo – Clever rechnen</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#080e1b;color:#f4f7fc}
@@ -28,8 +29,7 @@ input,select{width:100%;padding:15px;border-radius:11px;border:1px solid #30415d
 input:focus,select:focus{border-color:#18d6bd}
 button{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:#18d6bd;color:#06251f;font-size:16px;font-weight:bold;cursor:pointer}
 button:active{opacity:.8}
-#result{display:none;margin-top:22px;padding:20px;background:#0b302e;border:1px solid #17675f;border-radius:13px;color:#18d6bd;font-size:19px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
-.result-label{display:block;font-size:11px;letter-spacing:1px;margin-bottom:8px;color:#a0c9c1}
+.result{display:none;margin-top:22px;padding:20px;background:#0b302e;border:1px solid #17675f;border-radius:13px;color:#18d6bd;font-size:18px;font-weight:bold;line-height:1.6;overflow-wrap:anywhere}
 .info{margin-top:22px;padding:20px;border:1px solid #263650;border-radius:16px;background:#0d1628}
 .info h3{margin:0 0 8px}
 .info p{color:#91a0b7;font-size:14px;line-height:1.6}
@@ -37,6 +37,7 @@ footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
 @media(min-width:650px){.card{padding:35px}}
 </style>
 </head>
+
 <body>
 <header>
 <div class="nav">
@@ -44,27 +45,33 @@ footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
 <div class="nav-tag">KOSTENLOS RECHNEN</div>
 </div>
 </header>
+
 <main>
 <section class="hero">
 <div class="eyebrow">Einfach. Schnell. Kostenlos.</div>
 <h1>Rechnen. <span style="color:#18d6bd">Clever.</span></h1>
 <p>Deine praktischen Online-Rechner für den Alltag.<br>Ohne Anmeldung und völlig kostenlos.</p>
 </section>
+
 <section class="card">
 <h2>Prozentrechner</h2>
 <div class="subtitle">Berechne Prozente in wenigen Sekunden.</div>
+
 <label for="mode">Was möchtest du berechnen?</label>
 <select id="mode" onchange="updateLabels()">
 <option value="part">Wie viel sind X % von einer Zahl?</option>
 <option value="rate">Wie viel Prozent sind X von einer Zahl?</option>
 <option value="change">Prozentuale Veränderung</option>
 </select>
+
 <label id="label1" for="num1">Prozent (%)</label>
 <input id="num1" type="text" inputmode="decimal" placeholder="z. B. 20">
+
 <label id="label2" for="num2">Grundwert</label>
 <input id="num2" type="text" inputmode="decimal" placeholder="z. B. 200">
+
 <button onclick="calculate()">Jetzt berechnen →</button>
-<div id="result" aria-live="polite"></div>
+<div id="result" class="result" aria-live="polite"></div>
 </section>
 
 <section class="card" style="margin-top:22px">
@@ -78,60 +85,71 @@ footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
 <input id="discount" type="text" inputmode="decimal" placeholder="z. B. 20">
 
 <button onclick="calculateDiscount()">Rabatt berechnen →</button>
-
-<div id="discountResult" aria-live="polite" style="display:none;margin-top:22px;padding:20px;background:#0b302e;border:1px solid #17675f;border-radius:13px;color:#18d6bd;font-size:17px;font-weight:bold;line-height:1.6"></div>
+<div id="discountResult" class="result" aria-live="polite"></div>
 </section>
 
 <section class="info">
 <h3>Mehr Möglichkeiten kommen bald.</h3>
 <p>Zahlivo wächst Schritt für Schritt. Freue dich auf weitere kostenlose Rechner für deinen Alltag.</p>
 </section>
-
 </main>
+
 <footer>© 2026 Zahlivo · Einfach. Schnell. Clever.</footer>
-<script> 
-function calculateDiscount(){
-const priceInput = document.getElementById("price").value.trim();
-const discountInput = document.getElementById("discount").value.trim();
 
- const price = Number(priceInput.replace(",", "."));
- const discount = Number(discountInput.replace(",", "."));
-
-const result = document.getElementById("discountResult");
-
-    if (
-        priceInput === "" ||
-        discountInput === "" ||
-        !Number.isFinite(price) ||
-        !Number.isFinite(discount) ||
-        price < 0 ||
-        discount < 0 ||
-        discount > 100
-    ) {
-        result.textContent = "Bitte gib einen gültigen Preis und Rabatt zwischen 0 und 100 ein.";
-        result.style.display = "block";
-        return;
-    }
-
-    const saving = price * discount / 100;
-    const finalPrice = price - saving;
-
-    result.innerHTML =
-        "Du sparst: " + fmt(saving) + " €<br>" +
-        "Neuer Preis: " + fmt(finalPrice) + " €";
-
-    result.style.display = "block";
+<script>
+function getNumber(id){
+const v=document.getElementById(id).value.trim().replace(/\s/g,"").replace(",",".");
+return v===""?NaN:Number(v);
 }
-</script>
+
+function fmt(n){
+return new Intl.NumberFormat("de-DE",{maximumFractionDigits:4}).format(n);
+}
+
+function updateLabels(){
+const mode=document.getElementById("mode").value;
+const l1=document.getElementById("label1");
+const l2=document.getElementById("label2");
+const i1=document.getElementById("num1");
+const i2=document.getElementById("num2");
+
+if(mode==="part"){
+l1.textContent="Prozent (%)";
+l2.textContent="Grundwert";
+i1.placeholder="z. B. 20";
+i2.placeholder="z. B. 200";
+}else if(mode==="rate"){
+l1.textContent="Teilwert";
+l2.textContent="Grundwert";
+i1.placeholder="z. B. 50";
+i2.placeholder="z. B. 200";
+}else{
+l1.textContent="Alter Wert";
+l2.textContent="Neuer Wert";
+i1.placeholder="z. B. 100";
+i2.placeholder="z. B. 120";
+}
+document.getElementById("result").style.display="none";
+}
+
+function show(message){
+const r=document.getElementById("result");
+r.innerHTML=message;
+r.style.display="block";
+}
+
 function calculate(){
 const mode=document.getElementById("mode").value;
 const a=getNumber("num1");
 const b=getNumber("num2");
+
 if(!Number.isFinite(a)||!Number.isFinite(b)){
 show("Bitte gib zwei gültige Zahlen ein.");
 return;
 }
+
 let answer;
+
 if(mode==="part"){
 answer=a/100*b;
 show(fmt(a)+" % von "+fmt(b)+" = "+fmt(answer));
@@ -145,6 +163,36 @@ answer=(b-a)/Math.abs(a)*100;
 show((b>=a?"Anstieg: ":"Rückgang: ")+fmt(answer)+" %");
 }
 }
+
+function calculateDiscount(){
+const priceInput=document.getElementById("price").value.trim();
+const discountInput=document.getElementById("discount").value.trim();
+
+const price=Number(priceInput.replace(",","."));
+const discount=Number(discountInput.replace(",","."));
+const result=document.getElementById("discountResult");
+
+if(
+priceInput===""||
+discountInput===""||
+!Number.isFinite(price)||
+!Number.isFinite(discount)||
+price<0||
+discount<0||
+discount>100
+){
+result.textContent="Bitte gib einen gültigen Preis und Rabatt zwischen 0 und 100 ein.";
+result.style.display="block";
+return;
+}
+
+const saving=price*discount/100;
+const finalPrice=price-saving;
+
+result.innerHTML="Du sparst: "+fmt(saving)+" €<br>Neuer Preis: "+fmt(finalPrice)+" €";
+result.style.display="block";
+}
 </script>
+
 </body>
 </html>
