@@ -66,12 +66,47 @@ footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
 <button onclick="calculate()">Jetzt berechnen →</button>
 <div id="result" aria-live="polite"></div>
 </section>
+
+<section class="card" style="margin-top:22px">
+<h2>Rabattrechner</h2>
+<div class="subtitle">Finde sofort heraus, wie viel du sparst.</div>
+
+<label for="price">Originalpreis (€)</label>
+<input id="price" type="text" inputmode="decimal" placeholder="z. B. 100">
+
+<label for="discount">Rabatt (%)</label>
+<input id="discount" type="text" inputmode="decimal" placeholder="z. B. 20">
+
+<button onclick="calculateDiscount()">Rabatt berechnen →</button>
+
+<div id="discountResult" aria-live="polite" style="display:none;margin-top:22px;padding:20px;background:#0b302e;border:1px solid #17675f;border-radius:13px;color:#18d6bd;font-size:17px;font-weight:bold;line-height:1.6"></div>
+</section>
+
 <section class="info">
 <h3>Mehr Möglichkeiten kommen bald.</h3>
 <p>Zahlivo wächst Schritt für Schritt. Freue dich auf weitere kostenlose Rechner für deinen Alltag.</p>
 </section>
+
 </main>
 <footer>© 2026 Zahlivo · Einfach. Schnell. Clever.</footer>
+function calculateDiscount(){
+const price = Number(document.getElementById("price").value.trim().replace(",","."));
+const discount = Number(document.getElementById("discount").value.trim().replace(",","."));
+const result = document.getElementById("discountResult");
+
+if(document.getElementById("price").value.trim()==="" || document.getElementById("discount").value.trim()==="" || !Number.isFinite(price) || !Number.isFinite(discount) || price<0 || discount<0 || discount>100){
+result.textContent="Bitte gib einen gültigen Preis und Rabatt zwischen 0 und 100 ein.";
+result.style.display="block";
+return;
+}
+
+const saving = price * discount / 100;
+const finalPrice = price - saving;
+
+result.innerHTML = "Du sparst: " + fmt(saving) + " €<br>Neuer Preis: " + fmt(finalPrice) + " €";
+result.style.display="block";
+}
+
 <script>
 function getNumber(id){
 const v=document.getElementById(id).value.trim().replace(/\s/g,"").replace(",",".");
