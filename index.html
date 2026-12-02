@@ -17,7 +17,7 @@ h2{font-size:23px;margin:10px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .tile{background:#111f33;border:1px solid #233b53;border-radius:15px;padding:20px 12px;text-align:center;cursor:pointer;min-height:105px}
 .tile:active{background:#18334a}
-.tile .symbol{font-size:27px;margin-bottom:9px}
+.symbol{font-size:27px;margin-bottom:9px}
 .tile strong{display:block;color:#f4f7fb;font-size:15px}
 .panel{display:none;background:#111f33;border:1px solid #233b53;border-radius:16px;padding:20px}
 .panel.active{display:block}
@@ -32,12 +32,10 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>Zahlivo</h1>
 <p>Rechnen. Clever.</p>
 </header>
-
 <main>
 <div id="home">
 <h2>Was möchtest du berechnen?</h2>
@@ -50,10 +48,10 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="tile" onclick="openCalc('savings')"><div class="symbol">🐷</div><strong>Sparrechner</strong></div>
 <div class="tile" onclick="openCalc('interest')"><div class="symbol">📈</div><strong>Zinsrechner</strong></div>
 <div class="tile" onclick="openCalc('age')"><div class="symbol">🎂</div><strong>Altersrechner</strong></div>
+<div class="tile" onclick="openCalc('tip')"><div class="symbol">🍽️</div><strong>Trinkgeldrechner</strong></div>
 </div>
 </div>
 
-<!-- Prozentrechner -->
 <section class="panel" id="percent">
 <button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
 <h2>Prozentrechner</h2>
@@ -71,7 +69,6 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="result hidden" id="pResult"></div>
 </section>
 
-<!-- Rabattrechner -->
 <section class="panel" id="discount">
 <button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
 <h2>Rabattrechner</h2>
@@ -83,7 +80,6 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="result hidden" id="dResult"></div>
 </section>
 
-<!-- Mehrwertsteuer -->
 <section class="panel" id="vat">
 <button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
 <h2>Mehrwertsteuerrechner</h2>
@@ -103,7 +99,6 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="result hidden" id="vResult"></div>
 </section>
 
-<!-- Preisvergleich -->
 <section class="panel" id="compare">
 <button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
 <h2>Preisvergleich</h2>
@@ -119,7 +114,6 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="result hidden" id="cResult"></div>
 </section>
 
-<!-- Sparrechner -->
 <section class="panel" id="savings">
 <button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
 <h2>Sparrechner</h2>
@@ -134,7 +128,6 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="result hidden" id="sResult"></div>
 </section>
 
-<!-- Zinsrechner -->
 <section class="panel" id="interest">
 <button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
 <h2>Zinsrechner</h2>
@@ -148,7 +141,6 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="result hidden" id="iResult"></div>
 </section>
 
-<!-- Altersrechner -->
 <section class="panel" id="age">
 <button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
 <h2>Altersrechner</h2>
@@ -159,6 +151,19 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 <div class="result hidden" id="ageResult"></div>
 </section>
 
+<section class="panel" id="tip">
+<button class="back" onclick="goHome()">← Zurück zur Übersicht</button>
+<h2>Trinkgeldrechner</h2>
+<p class="subtitle">Berechne Trinkgeld und teile die Rechnung auf.</p>
+<label>Rechnungsbetrag (€)</label>
+<input id="tBill" type="number" placeholder="z. B. 48.50">
+<label>Trinkgeld (%)</label>
+<input id="tRate" type="number" value="10">
+<label>Anzahl Personen</label>
+<input id="tPeople" type="number" value="1" min="1">
+<button class="action" onclick="calculateTip()">Trinkgeld berechnen</button>
+<div class="result hidden" id="tResult"></div>
+</section>
 </main>
 
 <footer>© 2026 Zahlivo – Einfach clever rechnen.</footer>
@@ -188,15 +193,15 @@ function calculatePercent(){
  const mode=document.getElementById('pMode').value;
  const a=Number(document.getElementById('pA').value);
  const b=Number(document.getElementById('pB').value);
- if(!document.getElementById('pA').value||!document.getElementById('pB').value){showResult('pResult','Bitte beide Werte eingeben.');return;}
- if(mode==='of') showResult('pResult',a+' % von '+b+' = <strong>'+ (a*b/100).toLocaleString('de-DE')+'</strong>');
+ if(document.getElementById('pA').value===''||document.getElementById('pB').value===''){showResult('pResult','Bitte beide Werte eingeben.');return;}
+ if(mode==='of')showResult('pResult',a+' % von '+b+' = <strong>'+(a*b/100).toLocaleString('de-DE')+'</strong>');
  if(mode==='what'){
   if(b===0){showResult('pResult','Der zweite Wert darf nicht 0 sein.');return;}
-  showResult('pResult',a+' sind <strong>'+ (a/b*100).toLocaleString('de-DE',{maximumFractionDigits:2})+' %</strong> von '+b+'.');
+  showResult('pResult',a+' sind <strong>'+(a/b*100).toLocaleString('de-DE',{maximumFractionDigits:2})+' %</strong> von '+b+'.');
  }
  if(mode==='change'){
   if(a===0){showResult('pResult','Der Ausgangswert darf nicht 0 sein.');return;}
-  showResult('pResult','Veränderung: <strong>'+ ((b-a)/a*100).toLocaleString('de-DE',{maximumFractionDigits:2})+' %</strong>');
+  showResult('pResult','Veränderung: <strong>'+((b-a)/a*100).toLocaleString('de-DE',{maximumFractionDigits:2})+' %</strong>');
  }
 }
 document.getElementById('pMode').addEventListener('change',function(){
@@ -235,16 +240,14 @@ function calculateCompare(){
   showResult('cResult','Bitte alle Werte eingeben. Die Mengen müssen größer als 0 sein.');return;
  }
  const unitA=pa/aa,unitB=pb/ab;
- let better=unitA<unitB?'Produkt A ist günstiger pro Einheit.':unitB<unitA?'Produkt B ist günstiger pro Einheit.':'Beide Produkte kosten gleich viel pro Einheit.';
+ const better=unitA<unitB?'Produkt A ist günstiger pro Einheit.':unitB<unitA?'Produkt B ist günstiger pro Einheit.':'Beide Produkte kosten gleich viel pro Einheit.';
  showResult('cResult','Produkt A: <strong>'+unitA.toLocaleString('de-DE',{maximumFractionDigits:4})+' € pro Einheit</strong><br>Produkt B: <strong>'+unitB.toLocaleString('de-DE',{maximumFractionDigits:4})+' € pro Einheit</strong><br><br><strong>'+better+'</strong>');
 }
 
 function updateSavingsFields(){
  const mode=document.getElementById('sMode').value;
  const fields=document.getElementById('sFields');
- if(mode==='monthly'){
-  fields.innerHTML='<label>Sparziel (€)</label><input id="sA" type="number" placeholder="z. B. 5000"><label>Monatliche Sparrate (€)</label><input id="sB" type="number" placeholder="z. B. 200">';
- }else if(mode==='duration'){
+ if(mode==='monthly'||mode==='duration'){
   fields.innerHTML='<label>Sparziel (€)</label><input id="sA" type="number" placeholder="z. B. 5000"><label>Monatliche Sparrate (€)</label><input id="sB" type="number" placeholder="z. B. 200">';
  }else{
   fields.innerHTML='<label>Monatliche Sparrate (€)</label><input id="sA" type="number" placeholder="z. B. 200"><label>Anzahl Monate</label><input id="sB" type="number" placeholder="z. B. 24">';
@@ -259,9 +262,9 @@ function calculateSavings(){
  if(!document.getElementById('sA').value||!document.getElementById('sB').value||a<=0||b<=0){
   showResult('sResult','Bitte zwei Werte größer als 0 eingeben.');return;
  }
- if(mode==='monthly') showResult('sResult','Du brauchst ungefähr <strong>'+Math.ceil(a/b)+' Monate</strong>, also '+(Math.ceil(a/b)/12).toLocaleString('de-DE',{maximumFractionDigits:1})+' Jahre.');
- if(mode==='duration') showResult('sResult','In '+Math.ceil(a/b)+' Monaten erreichst du dein Sparziel. Insgesamt sparst du dabei mindestens <strong>'+money(Math.ceil(a/b)*b)+'</strong>.');
- if(mode==='balance') showResult('sResult','Dein Sparguthaben beträgt <strong>'+money(a*b)+'</strong>.');
+ if(mode==='monthly')showResult('sResult','Du brauchst ungefähr <strong>'+Math.ceil(a/b)+' Monate</strong>, also '+(Math.ceil(a/b)/12).toLocaleString('de-DE',{maximumFractionDigits:1})+' Jahre.');
+ if(mode==='duration')showResult('sResult','In '+Math.ceil(a/b)+' Monaten erreichst du dein Sparziel. Insgesamt sparst du dabei mindestens <strong>'+money(Math.ceil(a/b)*b)+'</strong>.');
+ if(mode==='balance')showResult('sResult','Dein Sparguthaben beträgt <strong>'+money(a*b)+'</strong>.');
 }
 
 function calculateInterest(){
@@ -282,23 +285,30 @@ function calculateAge(){
  const today=new Date();
  today.setHours(0,0,0,0);
  if(birth>today){showResult('ageResult','Das Geburtsdatum darf nicht in der Zukunft liegen.');return;}
-
  let years=today.getFullYear()-birth.getFullYear();
  let months=today.getMonth()-birth.getMonth();
  let days=today.getDate()-birth.getDate();
-
  if(days<0){
   months--;
-  const daysInPreviousMonth=new Date(today.getFullYear(),today.getMonth(),0).getDate();
-  days+=daysInPreviousMonth;
+  days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
  }
  if(months<0){years--;months+=12;}
-
  const nextBirthday=new Date(today.getFullYear(),birth.getMonth(),birth.getDate());
- if(nextBirthday<today) nextBirthday.setFullYear(today.getFullYear()+1);
+ if(nextBirthday<today)nextBirthday.setFullYear(today.getFullYear()+1);
  const daysUntil=Math.round((nextBirthday-today)/86400000);
-
  showResult('ageResult','Du bist genau:<br><strong>'+years+' Jahre, '+months+' Monate und '+days+' Tage</strong> alt.<br><br>Bis zu deinem nächsten Geburtstag sind es noch <strong>'+daysUntil+' Tage</strong>.');
+}
+
+function calculateTip(){
+ const bill=Number(document.getElementById('tBill').value);
+ const rate=Number(document.getElementById('tRate').value);
+ const people=Number(document.getElementById('tPeople').value);
+ if(document.getElementById('tBill').value===''||document.getElementById('tRate').value===''||document.getElementById('tPeople').value===''||bill<0||rate<0||people<1||!Number.isInteger(people)){
+  showResult('tResult','Bitte gib gültige Werte ein. Die Personenzahl muss eine ganze Zahl ab 1 sein.');return;
+ }
+ const tip=bill*rate/100;
+ const total=bill+tip;
+ showResult('tResult','Trinkgeld: <strong>'+money(tip)+'</strong><br>Gesamtbetrag: <strong>'+money(total)+'</strong><br><br>Betrag pro Person: <strong>'+money(total/people)+'</strong>');
 }
 </script>
 </body>
