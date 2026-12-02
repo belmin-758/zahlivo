@@ -89,23 +89,39 @@ footer{text-align:center;padding:35px 15px;color:#65758d;font-size:12px}
 
 </main>
 <footer>© 2026 Zahlivo · Einfach. Schnell. Clever.</footer>
-function calculateDiscount(){
-const price = Number(document.getElementById("price").value.trim().replace(",","."));
-const discount = Number(document.getElementById("discount").value.trim().replace(",","."));
-const result = document.getElementById("discountResult");
+<script> 
+</script>function calculateDiscount(){
+    const priceInput = document.getElementById("price").value.trim();
+    const discountInput = document.getElementById("discount").value.trim();
 
-if(document.getElementById("price").value.trim()==="" || document.getElementById("discount").value.trim()==="" || !Number.isFinite(price) || !Number.isFinite(discount) || price<0 || discount<0 || discount>100){
-result.textContent="Bitte gib einen gültigen Preis und Rabatt zwischen 0 und 100 ein.";
-result.style.display="block";
-return;
+    const price = Number(priceInput.replace(",", "."));
+    const discount = Number(discountInput.replace(",", "."));
+
+    const result = document.getElementById("discountResult");
+
+    if (
+        priceInput === "" ||
+        discountInput === "" ||
+        !Number.isFinite(price) ||
+        !Number.isFinite(discount) ||
+        price < 0 ||
+        discount < 0 ||
+        discount > 100
+    ) {
+        result.textContent = "Bitte gib einen gültigen Preis und Rabatt zwischen 0 und 100 ein.";
+        result.style.display = "block";
+        return;
+    }
+
+    const saving = price * discount / 100;
+    const finalPrice = price - saving;
+
+    result.innerHTML =
+        "Du sparst: " + fmt(saving) + " €<br>" +
+        "Neuer Preis: " + fmt(finalPrice) + " €";
+
+    result.style.display = "block";
 }
-
-const saving = price * discount / 100;
-const finalPrice = price - saving;
-
-result.innerHTML = "Du sparst: " + fmt(saving) + " €<br>Neuer Preis: " + fmt(finalPrice) + " €";
-result.style.display="block";
-}<script>
 function getNumber(id){
 const v=document.getElementById(id).value.trim().replace(/\s/g,"").replace(",",".");
 return v===""?NaN:Number(v);
