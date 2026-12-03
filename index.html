@@ -9,14 +9,16 @@
 *{box-sizing:border-box}
 body{margin:0;background:#080e1b;color:#f4f7fb;font-family:Arial,sans-serif}
 header{text-align:center;padding:30px 15px 20px;background:#0d1628;border-bottom:1px solid #1c3045}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px}
+.brand svg{width:48px;height:48px;flex-shrink:0}
 header h1{margin:0;color:#18d6bd;font-size:32px}
 header p{color:#aab8ca;margin:8px 0 0}
 main{max-width:760px;margin:auto;padding:22px 16px}
 h2{font-size:23px;margin:10px 0 8px}
 .subtitle{color:#9eafc3;margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.tile{background:#111f33;border:1px solid #233b53;border-radius:15px;padding:20px 12px;text-align:center;cursor:pointer;min-height:105px}
-.tile:active{background:#18334a}
+.tile{background:#111f33;border:1px solid #233b53;border-radius:15px;padding:20px 12px;text-align:center;cursor:pointer;min-height:105px;transition:.2s}
+.tile:active{background:#18334a;transform:scale(.98)}
 .symbol{font-size:27px;margin-bottom:9px}
 .tile strong{display:block;color:#f4f7fb;font-size:15px}
 .panel{display:none;background:#111f33;border:1px solid #233b53;border-radius:16px;padding:20px}
@@ -32,10 +34,18 @@ footer{text-align:center;color:#718096;padding:30px 12px;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
+<div class="brand">
+<svg viewBox="0 0 48 48" fill="none">
+<rect x="2" y="2" width="44" height="44" rx="13" stroke="#18d6bd" stroke-width="2"/>
+<path d="M13 14H35L14 34H35" stroke="#18d6bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
 <h1>Zahlivo</h1>
+</div>
 <p>Rechnen. Clever.</p>
 </header>
+
 <main>
 <div id="home">
 <h2>Was möchtest du berechnen?</h2>
