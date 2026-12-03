@@ -1,9 +1,12 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://belmin-758.github.io/zahlivo/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://belmin-758.github.io/zahlivo/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/prozentrechner.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/rabattrechner.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/mehrwertsteuer.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/preisvergleich.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/sparrechner.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/zinsrechner.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/altersrechner.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://belmin-758.github.io/zahlivo/trinkgeldrechner.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
